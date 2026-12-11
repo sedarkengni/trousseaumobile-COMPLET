@@ -14,3 +14,8 @@ ios/.xcode.env.local
 
 # Projet natif de test abandonné (hors-sujet ici)
 ios/TROUSSEAU/
+
+# Cle de signature Google Play (generee localement, NE JAMAIS commiter)
+android/upload-keystore.jks
+android/keystore.properties
+android/ANDROID_KEYSTORE_BASE64.txt

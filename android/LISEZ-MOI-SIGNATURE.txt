@@ -1,0 +1,46 @@
+============================================================
+ CLE DE SIGNATURE GOOGLE PLAY — A LIRE AVANT DE PUBLIER
+============================================================
+
+J'ai genere une cle de signature ("upload-keystore.jks") et configure le
+projet pour qu'il l'utilise automatiquement des que vous construisez une
+version "release" (AAB ou APK) — gratuit, local, aucun compte necessaire
+pour cette etape.
+
+FICHIERS CONCERNES (ne JAMAIS les envoyer sur GitHub — deja ajoutes a
+.gitignore pour empecher ça par erreur) :
+  - android/upload-keystore.jks   (la cle elle-meme)
+  - android/keystore.properties   (les mots de passe, générés aléatoirement)
+
+TRES IMPORTANT — SAUVEGARDE
+----------------------------------
+Si ces deux fichiers sont perdus, vous ne pourrez plus jamais mettre à jour
+cette application sur le Play Store sous le même nom de package — Google
+exige la MEME cle de signature a chaque mise a jour. Faites DES MAINTENANT
+une copie de ces deux fichiers dans un endroit sûr et durable (ex. un
+gestionnaire de mots de passe, un coffre-fort numerique, une cle USB rangee
+ailleurs) — pas seulement dans ce dossier de projet.
+
+RECOMMANDATION : lors de votre premier envoi sur Google Play Console,
+acceptez l'option "Play App Signing" (proposee automatiquement par Google
+au premier import) — Google garde alors la cle finale de signature pour
+vous, et cette cle "upload-keystore.jks" ne sert plus qu'a vous identifier
+vous-meme pour chaque nouvel envoi. Cela protege contre la perte totale de
+cette cle (vous pourriez alors en redemander une nouvelle à Google).
+
+COMMENT CONSTRUIRE LA VERSION A ENVOYER SUR LE PLAY STORE
+----------------------------------------------------------------
+Dans Android Studio (projet "android/" deja ouvert) :
+  Build → Generate Signed Bundle / APK… → Android App Bundle → suivant →
+  le fichier keystore.properties est deja rempli automatiquement par le
+  projet, donc Android Studio devrait reconnaitre directement la cle — si
+  elle vous est demandee manuellement : fichier android/upload-keystore.jks,
+  alias "uplinks-upload" (les mots de passe sont dans keystore.properties,
+  ouvrez-le avec un editeur de texte si besoin).
+  → release → le fichier .aab produit est celui a deposer dans Google Play
+  Console (Production → Créer une nouvelle release).
+
+Le build automatique sur GitHub (.github/workflows/build-android.yml)
+continue, lui, a produire un .apk de DEBUG non signe — pratique pour tester
+rapidement sur un telephone, mais PAS pour le Play Store (Google refuse les
+builds non signes avec la cle de release).
